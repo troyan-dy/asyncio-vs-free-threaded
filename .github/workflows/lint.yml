@@ -14,10 +14,26 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # setup-uv publishes no floating major tags since v8, so the latest release is pinned
-      - uses: astral-sh/setup-uv@v10.3.2
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Install dev dependencies
         run: |
           uv venv -q -p 3.14 .venv-lint
           uv pip install -q -p .venv-lint/bin/python -r requirements-dev.txt
+      - name: Syntax check
+        run: .venv-lint/bin/python -m py_compile *.py
       - name: wemake-python-styleguide
         run: .venv-lint/bin/flake8 . --select=WPS
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Verify runtime dependencies on CPython 3.14 and 3.14t
+        run: |
+          uv venv -q -p 3.14 .venv-gil
+          uv pip install -q -p .venv-gil/bin/python -r requirements.txt
+          .venv-gil/bin/python -c "import fastapi_app, print_results; print('gil ok')"
+          uv venv -q -p 3.14t .venv-ft
+          uv pip install -q -p .venv-ft/bin/python -r requirements.txt
+          .venv-ft/bin/python -c "import sys, fastapi, uvicorn, uvloop, httptools, fastapi_app; assert not sys._is_gil_enabled(), 'GIL re-enabled'; print('ft ok')"

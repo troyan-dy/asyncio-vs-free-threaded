@@ -1,5 +1,7 @@
 # asyncio vs free-threaded Python: что даёт отказ от GIL веб-сервису
 
+[![lint](https://github.com/troyan-dy/asyncio-vs-free-threaded/actions/workflows/lint.yml/badge.svg)](https://github.com/troyan-dy/asyncio-vs-free-threaded/actions/workflows/lint.yml)
+
 Набор воспроизводимых экспериментов: один и тот же небольшой сервис с I/O- и CPU-работой в хендлерах
 и с фоновыми задачами, запущенный в разных моделях конкурентности на обычной и free-threaded сборках
 CPython 3.14, под одинаковой нагрузкой в Docker с лимитом 4 CPU.

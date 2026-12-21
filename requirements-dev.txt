@@ -2,15 +2,17 @@
 #    uv pip compile requirements-dev.in -o requirements-dev.txt --python-version 3.14 --universal
 attrs==26.1.0
     # via wemake-python-styleguide
-flake8==7.4.1
+flake8==7.5.0
     # via wemake-python-styleguide
 mccabe==0.7.0
     # via flake8
 pycodestyle==2.15.0
     # via flake8
-pyflakes==4.0.3
+pyflakes==4.1.0
     # via flake8
 pygments==2.21.0
     # via wemake-python-styleguide
-wemake-python-styleguide==1.8.1
+typing-extensions==4.16.0
+    # via wemake-python-styleguide
+wemake-python-styleguide==1.9.1
     # via -r requirements-dev.in
