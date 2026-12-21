@@ -57,8 +57,14 @@ class Launcher:
     def run_loops(self, loops: int) -> None:
         """One server (event loop) per thread of this process."""
         shared = None if REUSEPORT else self.listen()
+        thread_args = (shared,)
         threads = [
-            threading.Thread(target=self.serve, args=(shared,), name=f"loop-{index}", daemon=True)
+            threading.Thread(
+                target=self.serve,
+                args=thread_args,
+                name=f"loop-{index}",
+                daemon=True,
+            )
             for index in range(loops)
         ]
         for thread in threads:
@@ -89,7 +95,8 @@ def main() -> None:
     args = _parse_args()
     addr = (os.environ.get("BIND_HOST", "127.0.0.1"), args.port)
     launcher = Launcher({"loop": args.loop, "http": args.http, **SERVER_OPTIONS}, addr)
-    shape = f"loops={args.loops} workers={args.workers} {args.loop}/{args.http}"
+    counts = f"loops={args.loops} workers={args.workers}"
+    shape = f"{counts} {args.loop}/{args.http}"
     sys.stdout.write(f"serving fastapi {shape} gil={sys._is_gil_enabled()}\n")  # noqa: SLF001
     sys.stdout.flush()
     if args.workers:
